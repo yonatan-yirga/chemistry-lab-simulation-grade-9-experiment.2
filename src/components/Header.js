@@ -20,8 +20,10 @@ const Header = ({
   };
 
   // Use translated experiment name from translation file (works for all languages)
+  const titleKey = currentExperiment?.titleKey || "ep_experiment_name";
+  const translatedTitle = translate(titleKey);
   const displayExperimentTitle =
-    translate("ep_experiment_name") ||
+    (translatedTitle !== titleKey ? translatedTitle : currentExperiment?.text?.[titleKey]) ||
     experimentTitle ||
     (currentExperiment ? currentExperiment.title : null) ||
     translate("experiment_title") ||

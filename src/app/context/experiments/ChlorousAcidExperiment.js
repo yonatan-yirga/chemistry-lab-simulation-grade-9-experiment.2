@@ -584,7 +584,8 @@ export class ChlorousAcidExperiment extends BaseExperiment {
 
     return {
       isError: false,
-      observation: "Completed: " + action,
+      // Reaction ticks fire every 800 ms; don't flood the log with them
+      observation: action === "tick_reaction" ? null : "Completed: " + action,
       stateUpdate: next,
       currentStep: next.currentStep,
       experimentComplete: next.experimentComplete,

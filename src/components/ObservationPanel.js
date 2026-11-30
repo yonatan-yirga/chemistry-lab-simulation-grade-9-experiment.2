@@ -2,10 +2,13 @@
 // Properties of Nitric Acid: Reaction with Copper
 import { useTranslation } from "../app/context/TranslationContext";
 import { useExperiment } from "../app/context/ExperimentContext";
+import BariumSulphateObservations from "./BariumSulphateObservations";
 
 const ObservationPanel = () => {
   const { translate } = useTranslation();
   const { currentExperiment } = useExperiment();
+
+  if (currentExperiment?.id === "bariumSulphate") return <BariumSulphateObservations />;
 
   const state = currentExperiment?.state || {};
 

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "../app/context/TranslationContext";
+import { useExperiment } from "../app/context/ExperimentContext";
 
 const QUESTION_KEYS = [
   {
@@ -40,10 +41,18 @@ const QUESTION_KEYS = [
 ];
 
 const QuizContent = ({ onClose }) => {
-  const { translate } = useTranslation();
+  const { translate: rawTranslate } = useTranslation();
+  const { currentExperiment } = useExperiment();
+  // Fall back to the experiment's own English text when a key is missing
+  const translate = (k) => {
+    const v = rawTranslate(k);
+    return v && v !== k ? v : currentExperiment?.text?.[k] || v;
+  };
+  const quizTitleKey = currentExperiment?.quizTitleKey || "ep_title_quiz";
+  const questionSet = currentExperiment?.quiz || QUESTION_KEYS;
   const questions = useMemo(
-    () => [...QUESTION_KEYS].sort(() => Math.random() - 0.5),
-    []
+    () => [...questionSet].sort(() => Math.random() - 0.5),
+    [questionSet]
   );
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -86,7 +95,7 @@ const QuizContent = ({ onClose }) => {
   return (
     <div className="p-6 space-y-5">
       <div>
-        <h3 className="text-xl font-bold text-gray-800">{translate("ep_title_quiz")}</h3>
+        <h3 className="text-xl font-bold text-gray-800">{translate(quizTitleKey)}</h3>
         <p className="mt-1 text-sm text-gray-600">
           {translate("question_of")} {currentQuestion + 1} {translate("of")} {questions.length}
         </p>

@@ -11,6 +11,9 @@ import { ExperimentManager } from "./experiments/ExperimentManager";
 
 const ExperimentContext = createContext();
 
+// Experiment loaded on start-up. Use "chlorousAcid" for Experiment 3.4.
+const DEFAULT_EXPERIMENT = "bariumSulphate";
+
 export const useExperiment = () => {
   return useContext(ExperimentContext);
 };
@@ -97,7 +100,7 @@ export const ExperimentProvider = ({ children }) => {
 
   useEffect(() => {
     if (!currentExperiment && allExperimentsData.length > 0) {
-      startExperiment("chlorousAcid");
+      startExperiment(DEFAULT_EXPERIMENT);
     }
   }, [currentExperiment, allExperimentsData, startExperiment]);
 
@@ -110,7 +113,10 @@ export const ExperimentProvider = ({ children }) => {
 
       // Execute action on the current experiment first to check validity
       const result = currentExperiment.handleAction(action, payload);
-      
+
+      // Experiment chose to ignore this action (e.g. a stale timed event)
+      if (!result || result.ignored) return;
+
       // If the experiment returns an error (validation failed), show wrong step modal
       if (result.isError || (result.observation && result.observation.startsWith("Please"))) {
         addObservation(`⚠️ ${result.observation}`);
@@ -124,12 +130,14 @@ export const ExperimentProvider = ({ children }) => {
 
       // In guided mode, check if action matches expected step
       // Exception: conductivity experiment uses free-drag circuit building
-      const isConductivityExp = currentExperiment?.id === "chlorousAcid";
+      // Experiments that validate their own order skip the generic step check
+      const selfValidating =
+        currentExperiment?.selfValidating || currentExperiment?.id === "chlorousAcid";
       if (
         isGuidedMode &&
         currentStepData &&
         currentStepData.action !== action &&
-        !isConductivityExp
+        !selfValidating
       ) {
         addObservation(
           `⚠️ Incorrect step. Please: ${currentStepData.instruction}`
@@ -186,6 +194,11 @@ export const ExperimentProvider = ({ children }) => {
       // Update step if experiment provides it (for proper progress calculation)
       if (typeof result.currentStep === 'number') {
         setCurrentStep(result.currentStep);
+      }
+
+      // Milestone success feedback provided by the experiment itself
+      if (result.successMessage) {
+        setSuccessFeedback({ isVisible: true, message: result.successMessage });
       }
 
       // Handle experiment completion
@@ -372,6 +385,9 @@ export const ExperimentProvider = ({ children }) => {
     experimentComponents: getExperimentComponents(),
     experimentResults: getExperimentResults(),
     currentInstruction,
+
+    // Increments on every reset so workbench components can clear local state
+    resetKey,
 
     // Progress
     currentStep,

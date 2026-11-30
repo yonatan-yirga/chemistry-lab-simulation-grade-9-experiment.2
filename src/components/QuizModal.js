@@ -1,9 +1,16 @@
 import React from "react";
 import { useTranslation } from "../app/context/TranslationContext";
 import QuizContent from "./QuizContent";
+import { useExperiment } from "../app/context/ExperimentContext";
 
 const QuizModal = ({ isOpen, onClose }) => {
   const { translate } = useTranslation();
+  const { currentExperiment } = useExperiment();
+  const quizTitleKey = currentExperiment?.quizTitleKey || "ep_title_quiz";
+  const quizTitle =
+    translate(quizTitleKey) !== quizTitleKey
+      ? translate(quizTitleKey)
+      : currentExperiment?.text?.[quizTitleKey] || "Properties of Nitric Acid Assessment";
 
   if (!isOpen) return null;
 
@@ -20,7 +27,7 @@ const QuizModal = ({ isOpen, onClose }) => {
                 {translate("title_assessment") || "Chemistry Assessment"}
               </p>
               <h2 className="text-lg font-bold text-white sm:text-xl">
-                {translate("ep_title_quiz") || "Properties of Nitric Acid Assessment"}
+                {quizTitle}
               </h2>
             </div>
             <button

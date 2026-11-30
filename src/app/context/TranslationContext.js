@@ -1,9 +1,12 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
+import BARIUM_SULPHATE_TEXT from "./experiments/bariumSulphateText.json";
+
 const TranslationContext = createContext();
 
 const fallbackTranslations = {
   en: {
+    ...BARIUM_SULPHATE_TEXT,
     title_assessment: "Chemistry Assessment",
     what_you_learn: "What You'll Learn:",
     test_results: "Test Results & Findings",
