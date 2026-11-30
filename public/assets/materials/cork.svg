@@ -1,0 +1,15 @@
+<svg width="60" height="20" viewBox="0 0 60 20" xmlns="http://www.w3.org/2000/svg">
+    <!-- Circular flat cork -->
+    <ellipse cx="30" cy="10" rx="28" ry="10" fill="url(#corkGrad)" stroke="#7A5A3A" stroke-width="2" />
+
+    <!-- Gradient for 3D effect -->
+    <defs>
+        <linearGradient id="corkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A37C52" /> <!-- top color -->
+            <stop offset="100%" stop-color="#7A5A3A" /> <!-- bottom color -->
+        </linearGradient>
+    </defs>
+
+    <!-- Top highlight -->
+    <ellipse cx="22" cy="6" rx="12" ry="4" fill="rgba(255,255,255,0.25)" />
+</svg>

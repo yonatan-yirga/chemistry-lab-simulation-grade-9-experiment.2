@@ -1,0 +1,57 @@
+<svg width="60" height="250" viewBox="0 0 60 250" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Glass tube gradient -->
+        <linearGradient id="glassTube" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.65)" />
+            <stop offset="100%" stop-color="rgba(230,240,255,0.25)" />
+        </linearGradient>
+
+        <!-- Shine highlight -->
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.9)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+        </linearGradient>
+
+        <!-- Bulb gradient -->
+        <radialGradient id="bulb" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#ff4f4f" />
+            <stop offset="100%" stop-color="#cc0000" />
+        </radialGradient>
+    </defs>
+
+    <!-- Thermometer outline -->
+    <rect x="25" y="20" width="10" height="180" rx="5"
+        fill="url(#glassTube)" stroke="rgba(200,220,255,0.8)" stroke-width="1.5" />
+
+    <!-- Shine -->
+    <line x1="30" y1="25" x2="30" y2="195"
+        stroke="url(#shine)" stroke-width="3" opacity="0.45" stroke-linecap="round" />
+
+    <!-- Bulb -->
+    <circle cx="30" cy="210" r="12" fill="url(#bulb)" stroke="#aa0000" stroke-width="1.5" />
+
+    <!-- Red liquid (change y/height dynamically for temp) -->
+    <rect id="mercury" x="27" y="180" width="6" height="30" rx="3" fill="#ff2b2b" />
+
+    <!-- Scale markings -->
+    <g stroke="#ffffff" stroke-width="1">
+        <line x1="37" y1="20" x2="45" y2="20" />   <!-- +50°C -->
+        <line x1="37" y1="50" x2="45" y2="50" />   <!-- +40°C -->
+        <line x1="37" y1="80" x2="45" y2="80" />   <!-- +30°C -->
+        <line x1="37" y1="110" x2="45" y2="110" /> <!-- +20°C -->
+        <line x1="37" y1="140" x2="45" y2="140" /> <!-- +10°C -->
+        <line x1="37" y1="170" x2="45" y2="170" /> <!-- 0°C -->
+        <line x1="37" y1="200" x2="45" y2="200" /> <!-- -10°C -->
+    </g>
+
+    <!-- Labels -->
+    <g fill="#ffffff" font-family="Arial" font-size="10" text-anchor="start">
+        <text x="48" y="23">50°C</text>
+        <text x="48" y="53">40°C</text>
+        <text x="48" y="83">30°C</text>
+        <text x="48" y="113">20°C</text>
+        <text x="48" y="143">10°C</text>
+        <text x="48" y="173">0°C</text>
+        <text x="48" y="203">-10°C</text>
+    </g>
+</svg>

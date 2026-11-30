@@ -1,0 +1,936 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+/* Responsive application shell: keep content usable on narrow and short screens. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow: hidden;
+  }
+
+  /* Prevent long labels and cards from forcing a horizontal page scroll. */
+  button,
+  p,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Realistic Pouring Stream Animations */
+@keyframes stream-flow {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  20% {
+    opacity: 1;
+    transform: scaleY(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes droplet-1 {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes droplet-2 {
+  0% {
+    transform: translateY(-15px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(25px);
+    opacity: 0;
+  }
+}
+
+@keyframes droplet-3 {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes splash {
+  0% {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.2;
+  }
+}
+
+.animate-stream-flow {
+  animation: stream-flow 1s ease-out;
+}
+
+.animate-droplet-1 {
+  animation: droplet-1 1.5s infinite;
+}
+
+.animate-droplet-2 {
+  animation: droplet-2 1.8s infinite 0.3s;
+}
+
+.animate-droplet-3 {
+  animation: droplet-3 1.2s infinite 0.6s;
+}
+
+.animate-splash {
+  animation: splash 2s infinite;
+}/* 
+Enhanced bottle tilting animation */
+@keyframes tilt-bottle-left {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-25deg);
+  }
+}
+
+.animate-tilt-bottle-left {
+  animation: tilt-bottle-left 0.5s ease-out forwards;
+  transform-origin: bottom right;
+}
+
+/* Bottle pouring downward movement */
+@keyframes bottle-pour-downward {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+.animate-bottle-pour-downward {
+  animation: bottle-pour-downward 0.8s ease-out;
+}
+
+/* Particle cloud effect for powders */
+@keyframes particle-cloud {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.animate-particle-cloud {
+  animation: particle-cloud 2s ease-out infinite;
+}/* Re
+alistic stirring animation - left to right motion */
+@keyframes stir-left-right {
+  0% {
+    transform: translateX(-8px) rotate(-5deg);
+  }
+  25% {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(2deg);
+  }
+  100% {
+    transform: translateX(8px) rotate(5deg);
+  }
+}
+
+.animate-stir-left-right {
+  animation: stir-left-right 0.8s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+/* Delay variant for second beaker */
+.delay-300 {
+  animation-delay: 0.3s;
+}/* 
+Swirling motion for mixing animation */
+@keyframes swirl {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.animate-swirl {
+  animation: swirl 1.5s ease-in-out infinite;
+}
+
+/* Bubbling effect for stirring */
+@keyframes bubble {
+  0% {
+    transform: translateY(0px) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-10px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20px) scale(0);
+    opacity: 0;
+  }
+}
+
+.animate-bubble {
+  animation: bubble 1.2s ease-out infinite;
+}
+
+/* Additional delay classes */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-150 {
+  animation-delay: 0.15s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+/* P
+eroxide Experiment Specific Animations */
+
+/* Flame animation for Bunsen burner */
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.9;
+  }
+  25% {
+    transform: scale(1.05) rotate(1deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95) rotate(-0.5deg);
+    opacity: 0.8;
+  }
+  75% {
+    transform: scale(1.02) rotate(0.5deg);
+    opacity: 0.95;
+  }
+}
+
+.animate-flicker {
+  animation: flicker 0.3s ease-in-out infinite;
+}
+
+/* Bubble up animation for dissolving particles */
+@keyframes bubble-up {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-15px) scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-30px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.animate-bubble-up {
+  animation: bubble-up 2s ease-out infinite;
+}
+
+/* Floating animation for particles */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse animation for slow effects */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* Pendulum motion for glass rod stirring */
+@keyframes pendulum {
+  0% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+  100% {
+    transform: rotate(-15deg);
+  }
+}
+
+.animate-pendulum {
+  animation: pendulum 1s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Bounce slow for instruction boxes */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Dropper specific animations */
+@keyframes fill-dropper {
+  0% {
+    height: 0px;
+    opacity: 0;
+  }
+  50% {
+    height: 30px;
+    opacity: 0.6;
+  }
+  100% {
+    height: 60px;
+    opacity: 0.8;
+  }
+}
+
+.animate-fill-dropper {
+  animation: fill-dropper 2s ease-out forwards;
+}
+
+@keyframes tilt-dropper {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-15deg);
+  }
+}
+
+.animate-tilt-dropper {
+  animation: tilt-dropper 0.5s ease-out forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes dropper-stream {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+.animate-dropper-stream {
+  animation: dropper-stream 1s ease-out;
+  transform-origin: top;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE — mobile landscape / small screens
+   ════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════
+   RESPONSIVE — mobile landscape / small screens
+   ════════════════════════════════════════════ */
+
+/* Scale workbench items down on short landscape screens */
+@media (max-height: 480px) {
+  /* Shrink the entire app shell text */
+  html { font-size: 13px; }
+
+  /* Compact the flex column so header+nav use less space */
+  header { padding: 4px 8px !important; }
+
+  /* Battery / bulb SVG icons inside cards */
+  .card-icon-wrap { height: 36px !important; }
+  
+  /* Make the instruction bar more compact */
+  [data-workbench="true"] + div,
+  .instruction-bar {
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+    min-height: 28px !important;
+  }
+}
+
+/* Very small landscape phones (e.g. iPhone SE landscape ~568px wide) */
+@media (max-width: 640px) and (orientation: landscape) {
+  /* Make workbench items smaller */
+  .flex-shrink-0[style*="minWidth"] {
+    min-width: 48px !important;
+    max-width: 62px !important;
+  }
+  
+  /* Further shrink items on landscape */
+  [data-wbitem] {
+    transform: scale(0.75) !important;
+    transform-origin: top left !important;
+  }
+  
+  /* Compact the workbench container */
+  [data-workbench="true"] {
+    margin: 2px !important;
+    border-radius: 6px !important;
+  }
+}
+
+/* =========================================================
+   FIXED HORIZONTAL LAB LAYOUT
+   Keep the same left / center / right structure on every device.
+   React controls object sizes through the calculated scale.
+   ========================================================= */
+@media (max-width: 768px) {
+  .flex-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .left-panel,
+  .center-panel,
+  .right-panel {
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .left-panel,
+  .right-panel {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    max-width: 52px !important;
+  }
+
+  .center-panel {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    overflow: hidden !important;
+  }
+
+  .panel-label {
+    display: none !important;
+  }
+
+  .panel-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  [data-workbench="true"] {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Do not apply another transform: React already scales the items. */
+  [data-wbitem] {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .left-panel,
+  .right-panel {
+    flex-basis: 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+  }
+
+  .panel-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+@media (max-width: 330px) {
+  .left-panel,
+  .right-panel {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+  }
+
+  .panel-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* Ensure workbench items don't overflow */
+[data-workbench="true"] {
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+/* Touch-friendly for mobile */
+@media (hover: none) and (pointer: coarse) {
+  [data-wbitem] {
+    cursor: default !important;
+  }
+  
+  /* Make touch targets larger */
+  .term-dot {
+    r: 12px !important;
+  }
+}
+/* Ensure panels never overflow their column container */
+.min-w-0 { min-width: 0; }
+.min-h-0 { min-height: 0; }
+
+/* Scrollbar thin utility */
+.scrollbar-thin { scrollbar-width: thin; }
+.scrollbar-thumb-blue-200::-webkit-scrollbar-thumb { background-color: #bfdbfe; }
+.scrollbar-thin::-webkit-scrollbar { height: 4px; width: 4px; }
+/* Final horizontal-layout safeguard */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+[data-workbench="true"] {
+  position: relative !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+@media (max-width: 768px) {
+  [data-workbench="true"] {
+    flex: 1 1 auto !important;
+  }
+}
+/* =========================================================
+   RESPONSIVE EXPERIMENT APPLICATION
+   ========================================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   APP ROOT
+   ========================================================= */
+
+.app-root {
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+
+.app-shell {
+  width: 100%;
+  height: 100dvh;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   MAIN SIMULATION
+   ========================================================= */
+
+.simulation-layout {
+
+  width: 100%;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: grid;
+
+  /*
+     ALWAYS HORIZONTAL
+  */
+  grid-template-columns:
+    minmax(0, 20%)
+    minmax(0, 60%)
+    minmax(0, 20%);
+
+  grid-template-rows:
+    minmax(0, 1fr);
+
+  gap: 6px;
+
+  padding: 6px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   ALL THREE PANELS
+   ========================================================= */
+
+.simulation-tools,
+.simulation-workbench,
+.simulation-observation {
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  overflow: hidden !important;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CENTER EXPERIMENT
+   ========================================================= */
+
+.simulation-workbench {
+
+  display: flex;
+
+  flex-direction: row;
+
+  flex-wrap: nowrap;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   EXPERIMENT PANEL
+   ========================================================= */
+
+.simulation-workbench > * {
+
+  width: 100% !important;
+  height: 100% !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  overflow: hidden !important;
+}
+
+
+/* =========================================================
+   CHLOROUS ACID / WORKBENCH
+   ========================================================= */
+
+.simulation-workbench
+.experiment-panel-horizontal {
+
+  width: 100% !important;
+  height: 100% !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  display: flex !important;
+
+  flex-direction: row !important;
+
+  flex-wrap: nowrap !important;
+
+  overflow: hidden !important;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  .simulation-layout {
+
+    grid-template-columns:
+      minmax(0, 22%)
+      minmax(0, 56%)
+      minmax(0, 22%);
+
+    gap: 5px;
+
+    padding: 5px;
+  }
+}
+
+
+/* =========================================================
+   PHONE LANDSCAPE
+   Samsung S8 / A12 / iPhone
+   ========================================================= */
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+  .simulation-layout {
+
+    grid-template-columns:
+      minmax(0, 22%)
+      minmax(0, 56%)
+      minmax(0, 22%);
+
+    grid-template-rows:
+      minmax(0, 1fr);
+
+    gap: 4px;
+
+    padding: 4px;
+  }
+
+  .simulation-tools,
+  .simulation-workbench,
+  .simulation-observation {
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    overflow: hidden !important;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL LANDSCAPE PHONES
+   ========================================================= */
+
+@media (max-width: 600px) and (orientation: landscape) {
+
+  .simulation-layout {
+
+    grid-template-columns:
+      minmax(0, 23%)
+      minmax(0, 54%)
+      minmax(0, 23%);
+
+    gap: 3px;
+
+    padding: 3px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL HEIGHT
+   ========================================================= */
+
+@media (max-height: 450px) and (orientation: landscape) {
+
+  .simulation-layout {
+
+    gap: 3px;
+
+    padding: 3px;
+  }
+}
+
+
+/* =========================================================
+   PREVENT ACCIDENTAL VERTICAL STACKING
+   ========================================================= */
+
+.simulation-layout > section {
+
+  grid-row: 1 !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   PREVENT FLEX CHILDREN FROM FORCING WIDTH
+   ========================================================= */
+
+.simulation-layout * {
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SMALL SCREEN TEXT SCALING
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+  .simulation-tools,
+  .simulation-observation {
+
+    font-size: clamp(
+      8px,
+      1.7vw,
+      12px
+    );
+  }
+}
