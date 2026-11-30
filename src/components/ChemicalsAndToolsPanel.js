@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "../app/context/TranslationContext";
 import { ChemicalBottleSVG } from "./experiments/ChlorousAcidComponents";
+import { getBariumSulphatePanelItems } from "./experiments/bariumSulphateApparatus";
+import { useExperiment } from "../app/context/ExperimentContext";
 
 /* ── Mini icons with responsive sizing ── */
 const StandMini = ({ scale = 1 }) => (
@@ -82,6 +84,7 @@ const ItemDetailModal = ({ item, isOpen, onClose, translate }) => {
 
 const ChemicalsAndToolsPanel = () => {
   const { translate } = useTranslation();
+  const { currentExperiment } = useExperiment();
   const [dragging, setDragging] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -158,6 +161,19 @@ const ChemicalsAndToolsPanel = () => {
     },
   ];
 
+  // Experiment 3.2 supplies its own photo-realistic materials list
+  let equipmentList = equipmentItems;
+  let solutionList = solutionItems;
+  if (currentExperiment?.id === "bariumSulphate") {
+    const tr = (k) => {
+      const v = translate(k);
+      return v && v !== k ? v : (currentExperiment.text?.[k] || k);
+    };
+    const items = getBariumSulphatePanelItems(tr, panelScale);
+    equipmentList = items.equipment;
+    solutionList = items.solutions;
+  }
+
   const onDragStart = (e, item) => {
     e.dataTransfer.setData("text/plain", JSON.stringify({ itemType: item.itemType, action: item.action }));
     e.dataTransfer.effectAllowed = "copy";
@@ -221,7 +237,7 @@ const ChemicalsAndToolsPanel = () => {
             </div>
             <div className="overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-blue-200" data-section="equipment">
               <div className="flex gap-0.5 sm:gap-1 min-w-max px-0.5 sm:px-1 items-start">
-                {equipmentItems.map(item => <Card key={item.itemType} item={item}/>)}
+                {equipmentList.map(item => <Card key={item.itemType} item={item}/>)}
               </div>
             </div>
           </div>
@@ -232,7 +248,7 @@ const ChemicalsAndToolsPanel = () => {
             </div>
             <div className="overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-blue-200" data-section="solutions">
               <div className="flex gap-0.5 sm:gap-1 min-w-max px-0.5 sm:px-1 items-start">
-                {solutionItems.map(item => <Card key={item.itemType} item={item}/>)}
+                {solutionList.map(item => <Card key={item.itemType} item={item}/>)}
               </div>
             </div>
           </div>

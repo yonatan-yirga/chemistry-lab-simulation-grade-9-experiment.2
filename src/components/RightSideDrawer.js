@@ -9,7 +9,8 @@ const RightSideDrawer = ({ contentType, onClose }) => {
   // Safe translation helper: if translate(key) returns key, returns fallback instead
   const t = (key, fallback) => {
     const val = translate(key);
-    return (val && val !== key) ? val : fallback;
+    if (val && val !== key) return val;
+    return currentExperiment?.text?.[key] || fallback;
   };
 
   /* ─────────────────────────────────────────────
@@ -300,7 +301,7 @@ const RightSideDrawer = ({ contentType, onClose }) => {
     procedure:   { icon: "📋", label: t("procedure_title", "Experiment Procedure") },
     objective:   { icon: "🎯", label: t("objective_title", "Learning Objectives") },
     observation: { icon: "🔬", label: t("observation_title", "Laboratory Observations") },
-    quiz:        { icon: "📝", label: t("title_quiz", "Properties of Nitric Acid Assessment") },
+    quiz:        { icon: "📝", label: currentExperiment?.quizTitleKey ? t(currentExperiment.quizTitleKey, "Assessment") : t("title_quiz", "Properties of Nitric Acid Assessment") },
   };
   const hc = headerConfig[contentType] || { icon: "ℹ️", label: "Information" };
 
@@ -375,8 +376,33 @@ const RightSideDrawer = ({ contentType, onClose }) => {
     );
   };
 
+  // Observation Renderer – Experiment 3.2 (conservation of mass)
+  const renderBariumSulphateObservation = () => (
+    <div className="rsd-obs-content">
+      <h3>{t("test_results", "Test Results & Findings")}</h3>
+      {[
+        { c: "#3b82f6", l: "Initial Reagents", k: null, txt: "Ba(NO₃)₂ (2.61 g) and Na₂SO₄ (1.42 g) are white crystalline solids. Each dissolves in 100 mL distilled water to give a clear, colourless 0.1 M solution." },
+        { c: "#64748b", l: "Precipitation", k: "bs_obs_precipitate" },
+        { c: "#0ea5e9", l: "Filtration", k: "bs_obs_filtrate" },
+        { c: "#f59e0b", l: "Evaporation", k: "bs_obs_crystals" },
+      ].map((card) => (
+        <div key={card.l} className="rsd-obs-card-clean" style={{ borderLeftColor: card.c }}>
+          <span className="rsd-card-label" style={{ color: card.c }}>{card.l}</span>
+          <p>{card.k ? t(card.k, card.k) : card.txt}</p>
+        </div>
+      ))}
+      <div className="rsd-conclusion-section">
+        <h3><span>🏆</span>{t("experimental_conclusion", "Experimental Conclusion")}</h3>
+        <p>• Reactants: 2.61 g + 1.42 g = <strong>4.03 g</strong></p>
+        <p>• Products: 2.33 g + 1.70 g = <strong>4.03 g</strong></p>
+        <p>• {t("bs_conclusion_2", "")}</p>
+        <span className="rsd-chem-eq">Ba(NO₃)₂(aq) + Na₂SO₄(aq) → BaSO₄(s)↓ + 2NaNO₃(aq)</span>
+      </div>
+    </div>
+  );
+
   // Observation Renderer
-  const renderObservation = () => (
+  const renderObservation = () => currentExperiment?.id === "bariumSulphate" ? renderBariumSulphateObservation() : (
     <div className="rsd-obs-content">
       <h3>{t("test_results", "Test Results & Findings")}</h3>
 

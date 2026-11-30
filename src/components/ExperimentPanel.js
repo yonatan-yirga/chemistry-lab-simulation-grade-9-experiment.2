@@ -1,12 +1,17 @@
 // components/ExperimentPanel.js
-// Experiment 2.3: Electroplating of an Iron Key with Copper
+// Routes the current experiment to its workbench component
 import { useExperiment } from "../app/context/ExperimentContext";
 import { useTranslation } from "../app/context/TranslationContext";
 import ChlorousAcidComponents from "./experiments/ChlorousAcidComponents";
+import BariumSulphateComponents from "./experiments/BariumSulphateComponents";
 
 const ExperimentPanel = () => {
   const { currentExperiment } = useExperiment();
   const { translate } = useTranslation();
+
+  if (currentExperiment?.id === "bariumSulphate") {
+    return <BariumSulphateComponents />;
+  }
 
   if (currentExperiment?.id === "chlorousAcid") {
     return <ChlorousAcidComponents />;

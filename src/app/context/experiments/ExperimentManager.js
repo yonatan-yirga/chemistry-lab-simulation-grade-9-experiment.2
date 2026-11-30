@@ -1,14 +1,14 @@
 // app/context/experiments/ExperimentManager.js
 import { ChlorousAcidExperiment } from "./ChlorousAcidExperiment";
+import { BariumSulphateExperiment } from "./BariumSulphateExperiment";
 
 export const ExperimentManager = {
   experiments: {
     chlorousAcid: ChlorousAcidExperiment,
+    bariumSulphate: BariumSulphateExperiment,
   },
 
   getAvailableExperiments: () => {
-    console.log("Full experiments object:", ExperimentManager.experiments);
-
     return Object.keys(ExperimentManager.experiments).map((key) => {
       const ExpClass = ExperimentManager.experiments[key];
 
